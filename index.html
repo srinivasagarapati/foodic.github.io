@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <meta charset="UTF-8">
+    <title>My Food Delivery</title>
+    <style>
+        body { font-family: Arial; margin: 0; }
+        header { background: #e74c3c; color: white; padding: 15px; text-align: center; }
+        nav { background: #333; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 10px; text-decoration: none; }
+        .container { padding: 20px; }
+        .card { display: inline-block; border: 1px solid #ddd; padding: 15px; margin: 10px; width: 150px; }
+        button { background: red; color: white; padding: 5px 10px; border: none; cursor: pointer; }
+        footer { background: #333; color: white; text-align: center; padding: 10px; margin-top: 20px; }
+        #cart { float: right; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 My Food Delivery</h1>
+    <div id="cart">🛒 Cart: <span id="cartCount">0</span></div>
+</header>
+
+<nav>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- MENU -->
+    <h2 id="menu">Menu</h2>
+
+    <div class="card">
+        <h3>Pizza</h3>
+        <p>$10</p>
+        <p>⭐ 4.5</p>
+        <button onclick="addToCart('Pizza',10)">Add</button>
+    </div>
+
+    <div class="card">
+        <h3>Burger</h3>
+        <p>$5</p>
+        <p>⭐ 4.2</p>
+        <button onclick="addToCart('Burger',5)">Add</button>
+    </div>
+
+    <div class="card">
+        <h3>Pasta</h3>
+        <p>$8</p>
+        <p>⭐ 4.3</p>
+        <button onclick="addToCart('Pasta',8)">Add</button>
+    </div>
+
+    <!-- SEARCH -->
+    <h2>Search Food</h2>
+    <input type="text" id="search" placeholder="Search...">
+    <button onclick="searchFood()">Search</button>
+    <p id="result"></p>
+
+    <!-- ORDER SUMMARY -->
+    <h2>Order Summary</h2>
+    <ul id="orderList"></ul>
+    <p>Total: $<span id="total">0</span></p>
+
+    <!-- ABOUT -->
+    <h2 id="about">About Us</h2>
+    <p>We deliver fresh and tasty food to your doorstep quickly and safely.</p>
+
+    <!-- CONTACT -->
+    <h2 id="contact">Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name"><br><br>
+        <textarea placeholder="Message"></textarea><br><br>
+        <button>Send</button>
+    </form>
+
+</div>
+
+<footer>
+    <p>📍 Location: India | 📞 9876543210 | ✉️ support@food.com</p>
+</footer>
+
+<script>
+let cartCount = 0;
+let total = 0;
+
+function addToCart(item, price) {
+    cartCount++;
+    total += price;
+
+    document.getElementById("cartCount").innerText = cartCount;
+    document.getElementById("total").innerText = total;
+
+    let li = document.createElement("li");
+    li.innerText = item + " - $" + price;
+    document.getElementById("orderList").appendChild(li);
+}
+
+function searchFood() {
+    let input = document.getElementById("search").value;
+    document.getElementById("result").innerHTML = "You searched: " + input;
+}
+</script>
+
+</body>
+</html>
